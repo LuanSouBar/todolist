@@ -4,9 +4,24 @@ const botao = document.getElementById("btn-adicionar");
 
 const lista = document.getElementById("lista-tarefas");
 
+const contador = document.getElementById("contador");
+
+function atualizarContador() {
+
+    const tarefas = document.querySelectorAll(".texto-tarefa");
+
+    const concluidas = document.querySelectorAll(".concluida");
+
+    const pendentes = tarefas.length - concluidas.length;
+
+    contador.innerText = `Tarefas pendentes: ${pendentes}`;
+
+}
+
 function adicionarTarefa() {
 
     const textoTarefa = input.value;
+    
 
     if (textoTarefa === "") {
         return;
@@ -30,33 +45,29 @@ function adicionarTarefa() {
     </div>
 `;
     lista.appendChild(li);
-
+    atualizarContador();
     input.value = "";
 
     const texto = li.querySelector(".texto-tarefa");
 
-     const botaoConcluir = li.querySelector(".concluir");
+    const botaoConcluir = li.querySelector(".concluir");
+
 
     botaoConcluir.addEventListener("click", function () {
 
-    if (texto.style.textDecoration === "line-through") {
+    texto.classList.toggle("concluida");
 
-        texto.style.textDecoration = "none";
-        texto.style.color = "white";
-        return;
-    }
+    atualizarContador();
 
-    texto.style.textDecoration = "line-through";
-    texto.style.color = "#888";
+});
         
 
-    });
+
     const botaoRemover = li.querySelector(".remover");
 
     botaoRemover.addEventListener("click", function () {
-
         li.remove();
-
+        atualizarContador();
     });
 
    
@@ -69,7 +80,7 @@ botao.addEventListener("click", adicionarTarefa);
 input.addEventListener("keydown", function(event) {
 
     if (event.key === "Enter") {
-
+        
         adicionarTarefa();
 
     }
