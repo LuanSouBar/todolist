@@ -118,3 +118,14 @@ button.remover:hover {
   display: flex;
   margin-left: auto;
 }
+
+.concluida {
+    text-decoration: line-through;
+    color: #888;
+}
+
+#contador{
+    color: white;
+    margin-top: 20px;
+    
+}
